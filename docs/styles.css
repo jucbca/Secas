@@ -308,3 +308,30 @@ button,
   padding: 1rem 1.5rem;
   font-size: 1.3rem;
 }
+
+/* Botón de guía rápida con imagen */
+.inicio-enlaces .boton-guia-imagen {
+  display: block;
+  width: 240px;
+  max-width: 100%;
+  flex: none;
+}
+
+.inicio-enlaces .boton-guia-imagen img {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  cursor: inherit;
+}
+
+.boton-guia-imagen:focus-visible {
+  outline: 2px solid #556b2f;
+  outline-offset: 4px;
+}
+
+@media (max-width: 480px) {
+  .inicio-enlaces .boton-guia-imagen {
+    width: 100%;
+  }
+}
