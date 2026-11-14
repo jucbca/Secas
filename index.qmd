@@ -25,7 +25,7 @@ include-in-header:
 
 ```{=html}
 <a class="boton-guia-imagen" href="guia-rapida.html">
-  <img src="images/Boton_guia%20repida.png" alt="Guía rápida: prepara Secas en 10 min" width="1254" height="1254">
+  <img src="images/Boton_guia%20rapida.png" alt="Guía rápida: prepara Secas en 10 min" width="1254" height="1254">
 </a>
 <a class="caja-intro boton-recetas" href="indice_recetas.html">
   <strong>Recetas con Secas</strong>
