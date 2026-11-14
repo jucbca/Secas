@@ -318,6 +318,7 @@ button,
 }
 
 .inicio-enlaces .boton-guia-imagen img {
+  border-radius: 16px;
   display: block;
   width: 100%;
   max-width: 100%;
