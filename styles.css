@@ -294,13 +294,14 @@ button,
 /* Enlaces de la página de inicio */
 .inicio-enlaces {
   flex-direction: column;
-  align-items: flex-start;
+  align-items: center;
   gap: 1.2rem;
 }
 
 .inicio-enlaces .caja-intro {
   flex: none;
   margin: 0;
+  max-width: 100%;
 }
 
 .inicio-enlaces .boton-recetas {
@@ -308,31 +309,26 @@ button,
   padding: 1rem 1.5rem;
   font-size: 1.3rem;
 }
-
-/* Botón de guía rápida con imagen */
-.inicio-enlaces .boton-guia-imagen {
-  display: block;
-  width: 240px;
+.inicio-enlaces .boton-recetas img {
+  width: 80px;
   max-width: 100%;
-  flex: none;
+  height: auto;
 }
 
-.inicio-enlaces .boton-guia-imagen img {
-  border-radius: 16px;
+/* Imagen dentro de la caja de guía rápida */
+.inicio-enlaces .boton-guia {
+  padding-inline: 0;
+}
+
+.hero-secas .boton-guia p {
+  box-sizing: border-box;
+  width: 100%;
+  padding-inline: 2rem;
+}
+
+.inicio-enlaces .boton-guia img {
   display: block;
   width: 100%;
   max-width: 100%;
   height: auto;
-  cursor: inherit;
-}
-
-.boton-guia-imagen:focus-visible {
-  outline: 2px solid #556b2f;
-  outline-offset: 4px;
-}
-
-@media (max-width: 480px) {
-  .inicio-enlaces .boton-guia-imagen {
-    width: 100%;
-  }
 }
