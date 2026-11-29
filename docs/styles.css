@@ -60,6 +60,116 @@ button,
   font-weight: 600;
 }
 
+/* Infografía de la página de inicio */
+.inicio-infografia {
+  margin: 1.75rem 0 2.5rem;
+  padding: clamp(1rem, 4vw, 2.25rem);
+  border: 1px solid #e6dfd4;
+  border-radius: 1.5rem;
+  background: #f6f0e5;
+  color: #311D05;
+}
+
+.inicio-infografia h2 {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  font-size: clamp(1.6rem, 4vw, 2.4rem);
+}
+
+.inicio-infografia .infografia-intro {
+  max-width: 36rem;
+  margin: .65rem auto 1.5rem;
+  font-size: 1rem;
+  line-height: 1.55;
+}
+
+.infografia-beneficios {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(.75rem, 2.5vw, 1.5rem);
+}
+
+.inicio-infografia .infografia-foto {
+  grid-column: 2;
+  grid-row: 1;
+  justify-self: center;
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 17rem;
+  height: auto;
+  aspect-ratio: 1;
+  border: 5px solid #fffaf2;
+  border-radius: 50%;
+  box-shadow: 0 0 0 1px #c39e71;
+  object-fit: cover;
+  object-position: center 56%;
+}
+
+.infografia-lado {
+  display: grid;
+  gap: .75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.infografia-izquierda {
+  grid-column: 1;
+  grid-row: 1;
+}
+
+.infografia-derecha {
+  grid-column: 3;
+  grid-row: 1;
+}
+
+.infografia-lado li {
+  padding: .8rem .65rem;
+  border: 1px solid #e6dfd4;
+  border-radius: .85rem;
+  background: #fffaf2;
+}
+
+.infografia-lado .bi {
+  color: #556b2f;
+  font-size: 1.25rem;
+}
+
+.infografia-lado h3 {
+  margin: .3rem 0 0;
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.infografia-lado p {
+  margin: .3rem 0 0;
+  font-size: .875rem;
+  line-height: 1.45;
+}
+
+@media (max-width: 680px) {
+  .infografia-beneficios {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: stretch;
+  }
+
+  .inicio-infografia .infografia-foto {
+    grid-column: 1 / -1;
+    max-width: 12rem;
+    margin-bottom: .25rem;
+  }
+
+  .infografia-izquierda,
+  .infografia-derecha {
+    grid-column: auto;
+    grid-row: auto;
+    grid-template-rows: repeat(2, 1fr);
+  }
+}
+
 /* Contenedor de caja + texto */
 .intro-contenedor {
   display: flex;
@@ -304,7 +414,8 @@ button,
   max-width: 100%;
 }
 
-.inicio-enlaces .boton-recetas {
+.inicio-enlaces .boton-recetas,
+.inicio-enlaces .boton-contacto {
   min-height: auto;
   padding: 1rem 1.5rem;
   font-size: 1.3rem;
@@ -313,6 +424,12 @@ button,
   width: 80px;
   max-width: 100%;
   height: auto;
+}
+
+.inicio-enlaces .boton-contacto .bi {
+  color: #311D05;
+  font-size: 2.5rem;
+  line-height: 1;
 }
 
 /* Imagen dentro de la caja de guía rápida */
@@ -328,7 +445,7 @@ button,
 
 .inicio-enlaces .boton-guia img {
   display: block;
-  width: 100%;
+  width: 50%;
   max-width: 100%;
   height: auto;
 }

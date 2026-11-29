@@ -1,0 +1,253 @@
+---
+pagetitle: "Contacto"
+lang: es
+format:
+  html:
+    page-layout: full
+    anchor-sections: false
+---
+
+```{=html}
+<style>
+.contacto {
+  --marron: #311d05;
+  --crema: #f6f0e5;
+  --beige: #c39e71;
+  max-width: 1120px;
+  margin: 0 auto 3.5rem;
+  padding-inline: clamp(.5rem, 3vw, 1.5rem);
+  color: var(--marron);
+}
+
+.contacto a:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
+}
+
+.contacto-cabecera {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-block: 1rem 1.5rem;
+}
+
+.contacto-logo {
+  display: block;
+  width: clamp(120px, 24vw, 210px);
+  max-width: 100%;
+  height: auto;
+}
+
+.contacto-inicio {
+  color: inherit;
+  font-weight: 600;
+  white-space: nowrap;
+  text-underline-offset: .25em;
+}
+
+.contacto-presentacion {
+  --margen: clamp(1.5rem, 5vw, 4rem);
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  grid-template-rows: 1fr auto;
+  overflow: hidden;
+  border-radius: 1.5rem;
+  background: var(--marron);
+  color: var(--crema);
+}
+
+.contacto h1,
+.contacto h2 {
+  margin: 0;
+  border: 0;
+  padding: 0;
+  font-family: 'Montserrat', 'Poppins', sans-serif;
+  color: inherit;
+}
+
+.contacto h1 {
+  align-self: end;
+  padding: var(--margen) var(--margen) 0;
+  font-size: clamp(2.55rem, 6vw, 4.75rem);
+  line-height: 1.05;
+}
+
+.contacto-presentacion-texto {
+  padding: 0 var(--margen) var(--margen);
+}
+
+.contacto-presentacion h2 {
+  margin-top: 1.6rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--beige);
+  font-size: 1.25rem;
+  color: var(--beige);
+}
+
+.contacto-presentacion p,
+.contacto-datos p {
+  margin: .75rem 0 0;
+  line-height: 1.65;
+}
+
+.contacto-foto {
+  grid-area: 1 / 2 / 3 / 3;
+  position: relative;
+  min-height: 19rem;
+  margin: 0;
+  background: #5b3e21;
+}
+
+.contacto-foto img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 57%;
+}
+
+.contacto-foto figcaption {
+  position: absolute;
+  inset: auto 0 0;
+  margin: 0;
+  padding: 1.75rem 1.25rem .85rem;
+  background: linear-gradient(transparent, #211303);
+  color: white;
+  font-size: .85rem;
+}
+
+.contacto-datos {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(1.5rem, 4vw, 3rem);
+  margin-top: 1.5rem;
+  padding: clamp(1.4rem, 4vw, 2.75rem);
+  border: 1px solid #e6dfd4;
+  border-radius: 1.5rem;
+  background: var(--crema);
+}
+
+.contacto-datos h2 {
+  font-size: clamp(1.5rem, 3vw, 2rem);
+}
+
+.contacto-boton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .65rem;
+  margin-top: 1.15rem;
+  padding: .85rem 1.2rem;
+  border-radius: .65rem;
+  background: var(--marron);
+  color: var(--crema);
+  font-weight: 600;
+  text-decoration: none;
+  text-align: center;
+}
+
+.contacto-boton:hover {
+  background: #556b2f;
+  color: white;
+}
+
+.contacto-boton:focus-visible {
+  outline-color: var(--marron);
+}
+
+.contacto-lista {
+  margin: 0;
+}
+
+.contacto-lista > div {
+  padding: .8rem .9rem;
+  border-radius: .65rem;
+  background: #fffaf2;
+}
+
+.contacto-lista > div + div {
+  margin-top: .55rem;
+}
+
+.contacto-lista dt {
+  display: flex;
+  align-items: center;
+  gap: .55rem;
+  font-size: .84rem;
+}
+
+.contacto-lista dd {
+  margin: .2rem 0 0 1.4rem;
+  font-weight: 600;
+}
+
+.contacto-lista a {
+  color: inherit;
+}
+
+.contacto-pie {
+  text-align: center;
+}
+
+@media (max-width: 700px) {
+  .contacto-presentacion,
+  .contacto-datos {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .contacto-foto {
+    grid-area: auto;
+    min-height: clamp(12rem, 53vw, 20rem);
+  }
+}
+</style>
+
+<div class="contacto">
+  <header class="contacto-cabecera">
+    <a href="index.html" aria-label="Secas, inicio">
+      <img class="contacto-logo" src="images/logo_texto.webp" alt="Secas" width="1300" height="364">
+    </a>
+    <a class="contacto-inicio" href="index.html"><i class="bi bi-arrow-left" aria-hidden="true"></i> Inicio</a>
+  </header>
+
+  <section class="contacto-presentacion" aria-labelledby="contacto-titulo">
+    <h1 id="contacto-titulo">Contacto</h1>
+    <div class="contacto-presentacion-texto">
+      <h2>Quiénes somos</h2>
+      <p>Somos Secas, una alianza entre cientificos, agricultores y cocineros colombianos que trae lo más nutritivo del campo a tu mesa. Innovamos constantemente para darte recetas más sabrosas, setas más duraderas y nutritivas, y los mejores precios.</p>
+    </div>
+    <figure class="contacto-foto">
+      <img src="images/orellanas-asadas-a-la-paprica-ahumada.png" alt="Plato de orellanas asadas con tomate y hierbas" width="1200" height="1600">
+      <figcaption>Orellanas asadas a la páprica ahumada</figcaption>
+    </figure>
+  </section>
+
+  <section class="contacto-datos" aria-labelledby="contacto-datos-titulo">
+    <div>
+      <h2 id="contacto-datos-titulo">Hablemos</h2>
+      <p>Escríbenos para hacer un pedido o preguntarnos cómo preparar tus setas.</p>
+      <a class="contacto-boton" href="https://wa.me/message/4AZ7XIIEAKWYK1?src=qr" target="_blank" rel="noopener">
+        <i class="bi bi-whatsapp" aria-hidden="true"></i> Escríbenos a WhatsApp
+      </a>
+    </div>
+    <dl class="contacto-lista">
+      <div>
+        <dt><i class="bi bi-geo-alt" aria-hidden="true"></i> Ubicación</dt>
+        <dd>Bogotá D.C.</dd>
+      </div>
+      <div>
+        <dt><i class="bi bi-telephone" aria-hidden="true"></i> Teléfono</dt>
+        <dd><a href="tel:+573245982943">324 598 2943</a></dd>
+      </div>
+    </dl>
+  </section>
+  <footer class="contacto-pie">
+    <a class="contacto-boton" href="indice_recetas.html">
+      <i class="bi bi-book" aria-hidden="true"></i> Ver recetas
+    </a>
+  </footer>
+</div>
+```
