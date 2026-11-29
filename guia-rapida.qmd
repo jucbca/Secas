@@ -23,24 +23,6 @@ include-in-header:
   padding: 0 1.5rem;
 }
 
-.boton-volver {
-  display: inline-flex;
-  align-items: center;
-  gap: .4rem;
-  padding: .55rem 1rem;
-  border-radius: 999px;
-  background: #311D05;
-  border: 1px solid #311D05;
-  color: #C39E71;
-  text-decoration: none;
-  font-weight: 600;
-  transition: all .2s ease;
-}
-
-.boton-volver:hover {
-  color: #f6f0e5;
-}
-
 .hero-secas {
   max-width: 900px;
   margin: 0 auto 3rem auto;

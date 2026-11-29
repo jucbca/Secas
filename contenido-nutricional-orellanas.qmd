@@ -1,0 +1,86 @@
+---
+pagetitle: "Contenido nutricional orellanas"
+lang: es-CO
+format:
+  html:
+    css:
+      - styles.css
+      - nutricion.css
+---
+
+[← Inicio](index.qmd){.boton-volver}
+
+::: {.hero-secas .nutricion-logo}
+![](images/logo_texto.webp){fig-align="center" fig-alt="Secas" width="650" height="182"}
+:::
+
+# Contenido nutricional orellanas
+
+```{=html}
+<section class="calculadora-nutricional" aria-labelledby="titulo-calculadora">
+  <h2 id="titulo-calculadora">Calculadora nutricional</h2>
+  <div class="nutricion-controles">
+    <div class="nutricion-porcion">
+      <div class="nutricion-porcion-encabezado">
+        <label for="porciones">Porciones</label>
+        <strong id="porciones-valor" aria-hidden="true">1</strong>
+      </div>
+      <input id="porciones" type="range" min="1" max="10" step="1" value="1" aria-describedby="tamano-porcion" disabled>
+      <div class="nutricion-porcion-escala" aria-hidden="true">
+        <span>1</span>
+        <span>10</span>
+      </div>
+      <small id="tamano-porcion">Cada porción equivale a 20 g de orellanas deshidratadas.</small>
+    </div>
+    <output class="nutricion-pesos" for="porciones">
+      <span class="nutricion-peso">
+        Peso seco
+        <strong id="peso-seco">20 g</strong>
+      </span>
+      <span class="nutricion-peso">
+        Peso hidratado
+        <strong id="peso-hidratado">200 g</strong>
+      </span>
+    </output>
+  </div>
+
+  <noscript><p>Activa JavaScript para usar la calculadora.</p></noscript>
+  <p id="nutricion-estado" role="status"></p>
+
+  <div id="nutricion-resultados" hidden>
+    <p class="nutricion-leyenda">Las barras indican el porcentaje del valor diario (% VD).</p>
+    <div class="nutricion-categorias">
+      <section aria-labelledby="titulo-macronutrientes">
+        <h3 id="titulo-macronutrientes">Macronutrientes</h3>
+        <ul class="nutricion-lista" data-categoria="macronutrients"></ul>
+      </section>
+      <section aria-labelledby="titulo-vitaminas">
+        <h3 id="titulo-vitaminas">Vitaminas</h3>
+        <ul class="nutricion-lista" data-categoria="vitamins"></ul>
+      </section>
+    </div>
+  </div>
+
+  <template id="nutricion-fila">
+    <li class="nutricion-fila">
+      <div class="nutricion-fila-encabezado">
+        <strong class="nutricion-nombre"></strong>
+        <span class="nutricion-cantidad"></span>
+      </div>
+      <progress class="nutricion-barra" max="100" value="0" aria-hidden="true"></progress>
+      <div class="nutricion-fila-detalle">
+        <small class="nutricion-porcentaje"></small>
+        <a class="nutricion-doi">Fuente (DOI)</a>
+      </div>
+    </li>
+  </template>
+</section>
+
+<aside class="nutricion-nota" aria-labelledby="titulo-nota-nutricional">
+  <h2 id="titulo-nota-nutricional">Sobre estas estimaciones</h2>
+  <p>Los valores nutricionales presentados son estimaciones basadas en literatura científica sobre <em>Pleurotus ostreatus</em> y una humedad residual estimada del 8 %. No corresponden a un análisis de laboratorio específico del producto Secas. Los porcentajes de valor diario se calculan utilizando valores generales de referencia y las necesidades individuales pueden variar.</p>
+  <p>Valores diarios de referencia según el artículo 15 de la <a href="https://www.minsalud.gov.co/sites/rid/Lists/BibliotecaDigital/RIDE/DE/DIJ/resolucion-810-de-2021.pdf">Resolución 810 de 2021 del Ministerio de Salud y Protección Social de Colombia</a>.</p>
+</aside>
+
+<script src="nutricion.js" defer></script>
+```

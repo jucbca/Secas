@@ -1,0 +1,90 @@
+{
+  "product": {
+    "name": "Orellanas deshidratadas Secas",
+    "species": "Pleurotus ostreatus",
+    "servingSize": 20,
+    "servingUnit": "g",
+    "estimatedMoisture": 8,
+    "referenceWeight": 100,
+    "estimatedValues": true
+  },
+  "dailyReference": {
+    "country": "Colombia",
+    "standard": "Resolución 810 de 2021",
+    "energyKcal": 2000
+  },
+  "nutrients": [
+    {
+      "id": "protein",
+      "name": "Proteínas",
+      "category": "macronutrients",
+      "unit": "g",
+      "per100g": 22.655,
+      "dailyValue": 50,
+      "doi": "10.1021/jf020608m"
+    },
+    {
+      "id": "fat",
+      "name": "Grasas totales",
+      "category": "macronutrients",
+      "unit": "g",
+      "per100g": 4.025,
+      "dailyValue": 66,
+      "doi": "10.1021/jf020608m"
+    },
+    {
+      "id": "carbohydrates",
+      "name": "Carbohidratos totales",
+      "category": "macronutrients",
+      "unit": "g",
+      "per100g": 57.5,
+      "dailyValue": 300,
+      "doi": "10.1021/jf020608m"
+    },
+    {
+      "id": "fiber",
+      "name": "Fibra dietaria",
+      "category": "macronutrients",
+      "unit": "g",
+      "per100g": 27.6,
+      "dailyValue": 28,
+      "doi": "10.1021/jf020608m"
+    },
+    {
+      "id": "vitamin_b1",
+      "name": "Vitamina B1 - Tiamina",
+      "category": "vitamins",
+      "unit": "mg",
+      "per100g": 0.828,
+      "dailyValue": 1.15,
+      "doi": "10.1021/jf001525d"
+    },
+    {
+      "id": "vitamin_b2",
+      "name": "Vitamina B2 - Riboflavina",
+      "category": "vitamins",
+      "unit": "mg",
+      "per100g": 2.3,
+      "dailyValue": 1.2,
+      "doi": "10.1021/jf001525d"
+    },
+    {
+      "id": "vitamin_b3",
+      "name": "Vitamina B3 - Niacina",
+      "category": "vitamins",
+      "unit": "mg",
+      "per100g": 59.8,
+      "dailyValue": 15,
+      "doi": "10.1021/jf001525d"
+    },
+    {
+      "id": "vitamin_b9",
+      "name": "Vitamina B9 - Folato",
+      "category": "vitamins",
+      "unit": "µg",
+      "per100g": 588.8,
+      "dailyValue": 400,
+      "doi": "10.1021/jf001525d"
+    }
+  ]
+}

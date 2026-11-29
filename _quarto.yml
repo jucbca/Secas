@@ -3,6 +3,8 @@ project:
   output-dir: docs
   resources: 
     - images/**
+    - nutrition-data.json
+    - nutricion.js
 
 website:
   title: "secas"
