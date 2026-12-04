@@ -78,152 +78,6 @@ button,
   color: #f6f0e5;
 }
 
-/* Infografía de la página de inicio */
-.inicio-infografia {
-  margin: 1.75rem 0 2.5rem;
-  padding: clamp(1rem, 4vw, 2.25rem);
-  border: 1px solid #e6dfd4;
-  border-radius: 1.5rem;
-  background: #f6f0e5;
-  color: #311D05;
-}
-
-.inicio-infografia h2 {
-  margin: 0;
-  padding: 0;
-  border: 0;
-  font-size: clamp(1.6rem, 4vw, 2.4rem);
-}
-
-.inicio-infografia .infografia-intro {
-  max-width: 36rem;
-  margin: .65rem auto 1.5rem;
-  font-size: 1rem;
-  line-height: 1.55;
-}
-
-.infografia-beneficios {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr) minmax(0, 1fr);
-  align-items: center;
-  gap: clamp(.75rem, 2.5vw, 1.5rem);
-}
-
-.inicio-infografia .infografia-foto {
-  grid-column: 2;
-  grid-row: 1;
-  justify-self: center;
-  display: block;
-  box-sizing: border-box;
-  width: 100%;
-  max-width: 17rem;
-  height: auto;
-  aspect-ratio: 1;
-  border: 5px solid #fffaf2;
-  border-radius: 50%;
-  box-shadow: 0 0 0 1px #c39e71;
-  object-fit: cover;
-  object-position: center 56%;
-}
-
-.infografia-lado {
-  display: grid;
-  gap: .75rem;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.infografia-izquierda {
-  grid-column: 1;
-  grid-row: 1;
-}
-
-.infografia-derecha {
-  grid-column: 3;
-  grid-row: 1;
-}
-
-.infografia-lado li {
-  padding: .8rem .65rem;
-  border: 1px solid #e6dfd4;
-  border-radius: .85rem;
-  background: #fffaf2;
-}
-
-.infografia-lado .infografia-item-enlace {
-  padding: 0;
-}
-
-.infografia-enlace {
-  display: block;
-  height: 100%;
-  padding: .8rem .65rem;
-  border-radius: inherit;
-  color: inherit;
-  text-decoration: none;
-}
-
-.infografia-enlace h3 {
-  text-decoration: underline;
-  text-underline-offset: .15em;
-}
-
-.infografia-enlace-indicacion {
-  display: block;
-  margin-top: .4rem;
-  color: #556b2f;
-  font-size: .75rem;
-}
-
-.infografia-enlace:hover,
-.infografia-enlace:focus-visible {
-  background: #f6f0e5;
-  color: inherit;
-}
-
-.infografia-enlace:focus-visible {
-  outline: 2px solid #556b2f;
-  outline-offset: 2px;
-}
-
-.infografia-lado .bi {
-  color: #556b2f;
-  font-size: 1.25rem;
-}
-
-.infografia-lado h3 {
-  margin: .3rem 0 0;
-  font-size: 1rem;
-  font-weight: 700;
-}
-
-.infografia-lado p {
-  margin: .3rem 0 0;
-  font-size: .875rem;
-  line-height: 1.45;
-}
-
-@media (max-width: 680px) {
-  .infografia-beneficios {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    align-items: stretch;
-  }
-
-  .inicio-infografia .infografia-foto {
-    grid-column: 1 / -1;
-    max-width: 12rem;
-    margin-bottom: .25rem;
-  }
-
-  .infografia-izquierda,
-  .infografia-derecha {
-    grid-column: auto;
-    grid-row: auto;
-    grid-template-rows: repeat(2, 1fr);
-  }
-}
-
 /* Contenedor de caja + texto */
 .intro-contenedor {
   display: flex;
@@ -455,51 +309,237 @@ button,
   text-underline-offset: 0.2em;
 }
 
-/* Enlaces de la página de inicio */
-.inicio-enlaces {
-  flex-direction: column;
-  align-items: center;
-  gap: 1.2rem;
-}
-
-.inicio-enlaces .caja-intro {
-  flex: none;
-  margin: 0;
-  max-width: 100%;
-}
-
-.inicio-enlaces .boton-recetas,
-.inicio-enlaces .boton-contacto {
-  min-height: auto;
-  padding: 1rem 1.5rem;
-  font-size: 1.3rem;
-}
-.inicio-enlaces .boton-recetas img {
-  width: 80px;
-  max-width: 100%;
-  height: auto;
-}
-
-.inicio-enlaces .boton-contacto .bi {
+/* Portada */
+.portada-secas {
+  max-width: 70rem;
+  margin-inline: auto;
+  padding-block: clamp(.75rem, 3vh, 2rem) 1.5rem;
   color: #311D05;
-  font-size: 2.5rem;
+}
+
+.portada-marca {
+  margin: 0 0 clamp(1rem, 3vh, 1.75rem);
+  text-align: center;
+}
+
+.portada-marca img {
+  display: block;
+  width: min(100%, clamp(15rem, 36vw, 24rem));
+  height: auto;
+  margin-inline: auto;
+}
+
+.inicio-infografia {
+  padding: clamp(.875rem, 2.2vw, 1.5rem);
+  border: 1px solid #e6dfd4;
+  border-radius: 1.5rem;
+  background: #f6f0e5;
+}
+
+.inicio-infografia h2,
+.inicio-recursos h2 {
+  margin: 0 0 .85rem;
+  padding: 0;
+  border: 0;
+}
+
+.inicio-infografia h2 {
+  font-size: clamp(1.55rem, 3vw, 2.1rem);
+}
+
+.infografia-beneficios {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 3fr);
+  gap: .85rem;
+}
+
+.infografia-foto {
+  position: relative;
+}
+
+.infografia-foto img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: .85rem;
+  object-fit: cover;
+  object-position: center 56%;
+}
+
+.infografia-tarjetas {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: .65rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.infografia-tarjetas li {
+  padding: .7rem .85rem;
+  border: 1px solid #e6dfd4;
+  border-radius: .85rem;
+  background: #fffaf2;
+}
+
+.infografia-tarjetas .infografia-item-enlace {
+  padding: 0;
+}
+
+.infografia-enlace {
+  display: block;
+  height: 100%;
+  padding: .7rem .85rem;
+  border-radius: inherit;
+  color: inherit;
+  text-decoration: none;
+}
+
+.infografia-enlace h3 {
+  text-decoration: underline;
+  text-underline-offset: .15em;
+}
+
+.infografia-enlace-indicacion {
+  display: block;
+  margin-top: .4rem;
+  color: #556b2f;
+  font-size: .75rem;
+}
+
+.infografia-enlace:hover,
+.infografia-enlace:focus-visible {
+  background: #f6f0e5;
+  color: inherit;
+}
+
+.infografia-enlace:focus-visible {
+  outline: 2px solid #556b2f;
+  outline-offset: 2px;
+}
+
+.infografia-tarjetas .bi {
+  color: #556b2f;
+  font-size: 1.15rem;
   line-height: 1;
 }
 
-/* Imagen dentro de la caja de guía rápida */
-.inicio-enlaces .boton-guia {
-  padding-inline: 0;
+.infografia-tarjetas h3 {
+  margin: .3rem 0 0;
+  font-size: 1rem;
+  font-weight: 700;
 }
 
-.hero-secas .boton-guia p {
-  box-sizing: border-box;
-  width: 100%;
-  padding-inline: 2rem;
+.infografia-tarjetas p {
+  margin: .3rem 0 0;
+  font-size: .875rem;
+  line-height: 1.45;
 }
 
-.inicio-enlaces .boton-guia img {
-  display: block;
-  width: 50%;
-  max-width: 100%;
+.inicio-recursos {
+  margin-top: clamp(1rem, 3vh, 1.65rem);
+}
+
+.inicio-recursos h2 {
+  font-size: clamp(1.125rem, 2.1vw, 1.5rem);
+}
+
+.inicio-enlaces {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: .65rem;
+}
+
+.inicio-enlaces .caja-intro {
+  flex-direction: row;
+  gap: .65rem;
+  width: auto;
+  min-height: 4.5rem;
+  margin: 0;
+  padding: .65rem .75rem;
+  text-align: left;
+  line-height: 1.3;
+}
+
+.inicio-enlaces img {
+  width: 2rem;
   height: auto;
+  flex-shrink: 0;
+}
+
+.inicio-enlaces .inicio-icono-guia {
+  width: 3.75rem;
+}
+
+.inicio-enlaces .bi {
+  font-size: 1.4rem;
+  line-height: 1;
+}
+
+.inicio-enlaces small {
+  display: block;
+  margin-top: .2rem;
+}
+
+.inicio-enlaces .inicio-compra {
+  background: #311D05;
+  border-color: #311D05;
+  color: #fffaf2;
+}
+
+.inicio-enlaces .inicio-compra:hover,
+.inicio-enlaces .inicio-compra:focus-visible {
+  background: #50351b;
+}
+
+@media (width > 880px) {
+  .infografia-tarjetas li {
+    grid-column: span 2;
+  }
+
+  .infografia-tarjetas li:nth-child(n + 4) {
+    grid-column: span 3;
+  }
+}
+
+@media (max-width: 880px) {
+  .infografia-tarjetas {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .infografia-tarjetas li:last-child {
+    grid-column: 1 / -1;
+  }
+
+  .inicio-enlaces {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .infografia-beneficios {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .infografia-foto {
+    height: clamp(8rem, 35vw, 11rem);
+  }
+}
+
+@media (max-width: 480px) {
+  .inicio-enlaces {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .inicio-enlaces .caja-intro {
+    justify-content: flex-start;
+    min-height: 3.5rem;
+  }
+}
+
+@media (max-width: 359px) {
+  .infografia-tarjetas {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }

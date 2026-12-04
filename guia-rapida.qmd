@@ -118,7 +118,7 @@ Al terminar estos pasos, tus **Secas** estarán listas para usarse en arroces, p
 :::
 
 ::: boton-indice
-<a href="index.qmd">Ir al índice de recetas →</a>
+<a href="indice_recetas.qmd">Ir al índice de recetas →</a>
 :::
 
 <a class="wp-flotante"
