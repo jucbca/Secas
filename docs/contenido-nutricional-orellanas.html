@@ -134,7 +134,7 @@ ul.task-list li input[type="checkbox"] {
     <p id="nutricion-estado" role="status"></p>
 
     <div id="nutricion-resultados" hidden="">
-      <p class="nutricion-leyenda">Las barras indican el porcentaje del valor diario (% VD).</p>
+      <p class="nutricion-leyenda">Los círculos indican el porcentaje del valor diario (% VD).</p>
       <div class="nutricion-categorias">
         <section aria-labelledby="titulo-macronutrientes">
           <h3 id="titulo-macronutrientes" class="anchored">Macronutrientes</h3>
@@ -145,19 +145,19 @@ ul.task-list li input[type="checkbox"] {
           <ul class="nutricion-lista" data-categoria="vitamins"></ul>
         </section>
       </div>
+      <details class="nutricion-fuentes">
+        <summary>Fuentes (DOI)</summary>
+        <ul></ul>
+      </details>
     </div>
 
     <template id="nutricion-fila">
       <li class="nutricion-fila">
-        <div class="nutricion-fila-encabezado">
-          <strong class="nutricion-nombre"></strong>
-          <span class="nutricion-cantidad"></span>
+        <strong class="nutricion-nombre"></strong>
+        <div class="nutricion-circulo">
+          <strong class="nutricion-cantidad"></strong>
         </div>
-        <progress class="nutricion-barra" max="100" value="0" aria-hidden="true"></progress>
-        <div class="nutricion-fila-detalle">
-          <small class="nutricion-porcentaje"></small>
-          <a class="nutricion-doi">Fuente (DOI)</a>
-        </div>
+        <small class="nutricion-porcentaje"></small>
       </li>
     </template>
   </section>

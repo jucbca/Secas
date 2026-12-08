@@ -7,7 +7,13 @@
   const resultados = document.querySelector("#nutricion-resultados");
   const estado = document.querySelector("#nutricion-estado");
   const plantilla = document.querySelector("#nutricion-fila");
-  const formatoCantidad = new Intl.NumberFormat("es-CO", { maximumFractionDigits: 4 });
+  const fuentes = resultados.querySelector(".nutricion-fuentes ul");
+  const gramosPorUnidad = { g: 1, mg: 0.001, "µg": 0.000001 };
+  const formatoCantidad = new Intl.NumberFormat("es-CO", { maximumFractionDigits: 8 });
+  const formatoVitaminas = new Intl.NumberFormat("es-CO", {
+    minimumSignificantDigits: 3,
+    maximumSignificantDigits: 3,
+  });
   const formatoPorcentaje = new Intl.NumberFormat("es-CO", {
     style: "percent",
     maximumFractionDigits: 2,
@@ -17,17 +23,13 @@
     const fila = plantilla.content.firstElementChild.cloneNode(true);
     fila.querySelector(".nutricion-nombre").textContent = nutriente.name;
 
-    const fuente = fila.querySelector(".nutricion-doi");
-    fuente.href = `https://doi.org/${nutriente.doi}`;
-    fuente.setAttribute("aria-label", `Fuente (DOI) de ${nutriente.name}`);
-
     resultados.querySelector(`[data-categoria="${nutriente.category}"]`).append(fila);
 
     return {
       nutriente,
       cantidad: fila.querySelector(".nutricion-cantidad"),
       porcentaje: fila.querySelector(".nutricion-porcentaje"),
-      barra: fila.querySelector(".nutricion-barra"),
+      circulo: fila.querySelector(".nutricion-circulo"),
     };
   }
 
@@ -40,6 +42,14 @@
 
     const { product, nutrients } = await respuesta.json();
     const filas = nutrients.map(crearFila);
+    for (const doi of new Set(nutrients.map(nutriente => nutriente.doi))) {
+      const item = document.createElement("li");
+      const enlace = document.createElement("a");
+      enlace.href = `https://doi.org/${doi}`;
+      enlace.textContent = doi;
+      item.append(enlace);
+      fuentes.append(item);
+    }
 
     function actualizar() {
       const porciones = selector.valueAsNumber;
@@ -48,12 +58,16 @@
       pesoSeco.textContent = `${formatoCantidad.format(peso)} ${product.servingUnit}`;
       pesoHidratado.textContent = `${formatoCantidad.format(peso * factorHidratacion)} ${product.servingUnit}`;
 
-      for (const { nutriente, cantidad, porcentaje, barra } of filas) {
+      for (const { nutriente, cantidad, porcentaje, circulo } of filas) {
         const aporte = nutriente.per100g * peso / product.referenceWeight;
         const fraccionDiaria = aporte / nutriente.dailyValue;
-        cantidad.textContent = `${formatoCantidad.format(aporte)} ${nutriente.unit}`;
+        const esVitamina = nutriente.category === "vitamins";
+        const unidad = esVitamina ? "mg" : "g";
+        const formato = esVitamina ? formatoVitaminas : formatoCantidad;
+        const cantidadMostrada = aporte * gramosPorUnidad[nutriente.unit] / gramosPorUnidad[unidad];
+        cantidad.textContent = `${formato.format(cantidadMostrada)} ${unidad}`;
         porcentaje.textContent = `${formatoPorcentaje.format(fraccionDiaria)} VD`;
-        barra.value = Math.min(fraccionDiaria * 100, 100);
+        circulo.style.setProperty("--nutricion-avance", `${Math.min(fraccionDiaria, 1) * 100}%`);
       }
     }
 

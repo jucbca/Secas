@@ -349,12 +349,15 @@ button,
 
 .infografia-beneficios {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 3fr);
-  gap: .85rem;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr) minmax(0, 1fr);
+  grid-template-rows: repeat(2, minmax(7.5rem, 1fr));
+  gap: .65rem;
 }
 
 .infografia-foto {
   position: relative;
+  grid-column: 2;
+  grid-row: 1 / -1;
 }
 
 .infografia-foto img {
@@ -369,8 +372,10 @@ button,
 
 .infografia-tarjetas {
   display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
-  gap: .65rem;
+  grid-template-columns: subgrid;
+  grid-template-rows: subgrid;
+  grid-column: 1 / -1;
+  grid-row: 1 / -1;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -447,7 +452,7 @@ button,
 
 .inicio-enlaces {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: .65rem;
 }
 
@@ -493,37 +498,33 @@ button,
   background: #50351b;
 }
 
-@media (width > 880px) {
-  .infografia-tarjetas li {
-    grid-column: span 2;
+@media (width > 600px) {
+  .infografia-tarjetas li:nth-child(odd) {
+    grid-column: 1;
   }
 
-  .infografia-tarjetas li:nth-child(n + 4) {
-    grid-column: span 3;
-  }
-}
-
-@media (max-width: 880px) {
-  .infografia-tarjetas {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .infografia-tarjetas li:last-child {
-    grid-column: 1 / -1;
-  }
-
-  .inicio-enlaces {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+  .infografia-tarjetas li:nth-child(even) {
+    grid-column: 3;
   }
 }
 
 @media (max-width: 600px) {
   .infografia-beneficios {
-    grid-template-columns: minmax(0, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: minmax(min-content, 1fr) clamp(8rem, 35vw, 11rem) minmax(min-content, 1fr);
   }
 
   .infografia-foto {
-    height: clamp(8rem, 35vw, 11rem);
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+
+  .infografia-tarjetas li:nth-child(-n + 2) {
+    grid-row: 1;
+  }
+
+  .infografia-tarjetas li:nth-child(n + 3) {
+    grid-row: 3;
   }
 }
 
@@ -535,11 +536,5 @@ button,
   .inicio-enlaces .caja-intro {
     justify-content: flex-start;
     min-height: 3.5rem;
-  }
-}
-
-@media (max-width: 359px) {
-  .infografia-tarjetas {
-    grid-template-columns: minmax(0, 1fr);
   }
 }
