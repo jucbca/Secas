@@ -77,14 +77,6 @@ format:
   padding: 0 var(--margen) var(--margen);
 }
 
-.contacto-presentacion h2 {
-  margin-top: 1.6rem;
-  padding-top: 1rem;
-  border-top: 1px solid var(--beige);
-  font-size: 1.25rem;
-  color: var(--beige);
-}
-
 .contacto-presentacion p,
 .contacto-datos p {
   margin: .75rem 0 0;
@@ -214,9 +206,8 @@ format:
   </header>
 
   <section class="contacto-presentacion" aria-labelledby="contacto-titulo">
-    <h1 id="contacto-titulo">Contacto</h1>
+    <h1 id="contacto-titulo">Quiénes somos</h1>
     <div class="contacto-presentacion-texto">
-      <h2>Quiénes somos</h2>
       <p>Somos Secas, una alianza entre cientificos, agricultores y cocineros colombianos que trae lo más nutritivo del campo a tu mesa. Innovamos constantemente para darte recetas más sabrosas, setas más duraderas y nutritivas, y los mejores precios.</p>
     </div>
     <figure class="contacto-foto">
