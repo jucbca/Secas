@@ -12,6 +12,12 @@ include-in-header:
       function gtag(){dataLayer.push(arguments);}
       gtag('js', new Date());
     </script>
+include-before-body:
+  text: |
+    <nav class="portada-barra" aria-label="Menú principal">
+      <button type="button" disabled>Catálogo</button>
+      <a href="contacto.html">Contacto</a>
+    </nav>
 ---
 
 ```{=html}
@@ -61,10 +67,6 @@ include-in-header:
     <h2 id="inicio-recursos-titulo" class="hero-titulo">Encuentra todo para preparar tus setas Secas</h2>
 
     <div class="inicio-enlaces">
-      <a class="caja-intro" href="contacto.html">
-        <i class="bi bi-chat-dots" aria-hidden="true"></i>
-        <strong>Contacto</strong>
-      </a>
       <a class="caja-intro" href="guia-rapida.html">
         <img class="inicio-icono-guia" src="images/logo_Rehidratar_10min.png" alt="" width="543" height="181">
         <span>
