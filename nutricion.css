@@ -43,19 +43,10 @@
   flex: 1 1 15rem;
 }
 
-.nutricion-porcion-encabezado,
-.nutricion-porcion-escala {
-  display: flex;
-  justify-content: space-between;
-}
-
 .nutricion-porcion-encabezado {
+  display: flex;
+  gap: .35rem;
   font-weight: 600;
-}
-
-.nutricion-porcion-escala {
-  margin-bottom: .35rem;
-  font-size: .75rem;
 }
 
 #porciones {
